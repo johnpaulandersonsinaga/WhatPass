@@ -1,4 +1,6 @@
-<h1 align="center">WhatPass</h1>
+<p align="center">
+  <img src="image_830f7c4a-2120-496b-8281-f68366105250.jpg" alt="WhatPass" width="520">
+</p>
 
 <p align="center"><strong>Your passwords, one chat away.</strong></p>
 
@@ -52,7 +54,9 @@ the same certificate.
 ```bash
 sha256sum WhatPass-v1.0.0.apk
 apksigner verify --print-certs WhatPass-v1.0.0.apk
-``` Android refuses to install an update signed with a
+```
+
+Android refuses to install an update signed with a
 different key over an existing install, which protects your data from a
 tampered replacement.
 
