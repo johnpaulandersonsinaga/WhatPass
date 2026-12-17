@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="assets/whatpass-logo-white.png" alt="WhatPass" width="520">
-</p>
+<h1 align="center">WhatPass</h1>
 
 <p align="center"><strong>Your passwords, one chat away.</strong></p>
 
