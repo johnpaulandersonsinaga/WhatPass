@@ -4,6 +4,8 @@
 
 <p align="center"><strong>Your passwords, one chat away.</strong></p>
 
+<p align="center">Your passwords. Your device. Your control.</p>
+
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/Docs-MIT-green.svg" alt="Documentation license: MIT"></a>
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg" alt="Platform: Android 8.0+">
