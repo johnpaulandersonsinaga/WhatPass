@@ -1,0 +1,14 @@
+# Signing material must never be committed
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pass
+keystore*
+*signing-private*
+
+# Build output
+out/
+*.apk
+*.aab
+*.idsig

@@ -7,7 +7,7 @@
 <p align="center">Your passwords. Your device. Your control.</p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/Docs-MIT-green.svg" alt="Documentation license: MIT"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/Platform-Android%208.0%2B-green.svg" alt="Platform: Android 8.0+">
   <img src="https://img.shields.io/badge/Internet-Not%20required-green.svg" alt="Internet: not required">
 </p>
@@ -42,11 +42,11 @@ Get the APK from the [Releases](https://github.com/johnpaulandersonsinaga/WhatPa
 
 | | |
 | --- | --- |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Android | 8.0 (API 26) or newer |
 | Package | `io.github.johnpaulandersonsinaga.whatpass` |
 | Permissions | Fingerprint / biometrics only (optional feature, see below) |
-| APK SHA-256 | `6190938161b047334915e4a192661b97a6364fa4d81b418de7d9476fa930a08a` |
+| APK SHA-256 | `c6ae68d2e52ab8755d32fabdf917ba69e6614f5301251996c589250098874328` |
 | Signing certificate SHA-256 | `0E:FD:F3:EE:45:E3:72:E8:05:10:69:7E:2B:A3:07:02:54:E5:86:A0:59:05:77:3D:A3:3D:36:D2:97:43:0D:CA` |
 
 Verify the download before installing: the SHA-256 of the APK file must
@@ -54,8 +54,8 @@ match the value above, and every genuine WhatPass update is signed with
 the same certificate.
 
 ```bash
-sha256sum WhatPass-v1.0.0.apk
-apksigner verify --print-certs WhatPass-v1.0.0.apk
+sha256sum WhatPass-v1.0.1.apk
+apksigner verify --print-certs WhatPass-v1.0.1.apk
 ```
 
 Android refuses to install an update signed with a
@@ -304,12 +304,46 @@ if you still need the old password.
   and report "not available" when tapped; the Updates, Communities, and
   Calls tabs report "Locked".
 
-## Source code and license
+## Source code, building, and verification
 
-This repository hosts the WhatPass releases and documentation. The app's
-source code is not published. The documentation and assets in this
-repository are available under the [MIT license](LICENSE); the compiled
-APK is provided free for personal use, with all other rights reserved.
+The source code is in this repository: `AndroidManifest.xml`, the Java
+wrapper in `src/`, resources in `res/`, and the single-file web app in
+`assets/index.html`. [VERIFICATION.md](VERIFICATION.md) maps every claim
+in this README to the evidence for it in the source, and states plainly
+what the source alone cannot prove.
+
+The bundled web app is copied into the official APK unchanged, so anyone
+can check that the release matches this source:
+
+```sh
+unzip -p WhatPass-v1.0.1.apk assets/index.html | sha256sum
+# 8f8fc12e0af14572ccbab9b806f59004892f2fc5d79c97d0b7cab77c867933be
+```
+
+Building needs JDK 17 and the Android SDK (build-tools plus a platform,
+API 34 recommended). No Gradle and no network are needed:
+
+```sh
+export JAVA_HOME=/path/to/jdk-17
+export ANDROID_HOME=/path/to/android-sdk
+./build.sh
+```
+
+Without the private release keystore — which is not in this repository —
+`./build.sh` signs with a throwaway debug key and produces
+`WhatPass-v1.0.1-debug.apk`, so anyone can build and test the exact
+source. Debug builds (and any build signed with a different key) will
+not install as updates to the official app.
+
+## License
+
+WhatPass is available under the [MIT license](LICENSE). The WhatPass
+name and logo are the project's brand; the license covers the code, not
+a right to present a modified build as the official WhatPass. Official
+builds are signed with the certificate fingerprint in the Download
+section above. Third-party libraries bundled in `assets/index.html`
+remain under their own licenses; see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## Disclaimer
 
