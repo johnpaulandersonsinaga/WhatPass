@@ -35,6 +35,13 @@ account you own, with zero sacrifice in user experience — that is the
 level every account deserves.
 
 
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/whatpass-chat-list.png" alt="WhatPass contact list" width="300">
+  <img src="screenshots/whatpass-password-chat.png" alt="Generating a password in a contact chat" width="300">
+</p>
+
 ## Download
 
 Get the APK from the [Releases](https://github.com/johnpaulandersonsinaga/WhatPass/releases) page of this repository.
