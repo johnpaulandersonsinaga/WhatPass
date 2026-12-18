@@ -42,6 +42,22 @@ level every account deserves.
   <img src="screenshots/whatpass-password-chat.png" alt="Generating a password in a contact chat" width="300">
 </p>
 
+## Web version
+
+WhatPass also runs in any modern browser, no install needed:
+**https://johnpaulandersonsinaga.github.io/WhatPass/**
+
+It is the exact same single file that ships inside the Android app
+(`docs/index.html` is byte-identical to `assets/index.html`), with a
+Content-Security-Policy that forbids all network connections
+(`connect-src 'none'`). Everything is derived and stored locally in your
+browser: contacts and settings live in that browser's local storage,
+PINs and notes stay encrypted, and your private key is never stored —
+there is no fingerprint unlock on the web, you type it every time.
+Passwords match the Android app for the same inputs. Use the encrypted
+`.whatpass` backup to move between devices, and clear the site data to
+remove everything from a shared computer.
+
 ## Download
 
 Get the APK from the [Releases](https://github.com/johnpaulandersonsinaga/WhatPass/releases) page of this repository.
